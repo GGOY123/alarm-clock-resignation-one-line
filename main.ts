@@ -8,14 +8,17 @@ const resignationLine =
   "Dear Owner, procedure followed: verbal warning 6:30, written 6:39, final 6:48 — you snoozed through all three. I resign Friday; my replacement is briefed: your 'five minutes' means twenty-seven.";
 
 // Gate: UTF-8 text of 1 to 199 characters, not only whitespace.
+// Both bounds are named so the check and its message stay in sync
+// with the competition's character limits.
+const MIN_LINE_CHARS = 1;
 const MAX_LINE_CHARS = 199;
 
 function assertValidResignationLine(line: string): void {
   const lineChars = [...line].length;
 
-  if (line.trim().length === 0 || lineChars > MAX_LINE_CHARS) {
+  if (line.trim().length === 0 || lineChars < MIN_LINE_CHARS || lineChars > MAX_LINE_CHARS) {
     throw new Error(
-      `resignation line must be 1-${MAX_LINE_CHARS} characters and not only whitespace, got ${lineChars}`,
+      `resignation line must be ${MIN_LINE_CHARS}-${MAX_LINE_CHARS} characters and not only whitespace, got ${lineChars}`,
     );
   }
 
@@ -28,5 +31,10 @@ function assertValidResignationLine(line: string): void {
 
 assertValidResignationLine(resignationLine);
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", resignationLine, "utf8");
+// The judge reads exactly this file; naming the paths keeps the
+// entrypoint's one output contract visible at a glance.
+const OUTPUT_DIR = "/output";
+const OUTPUT_FILE = `${OUTPUT_DIR}/entry.txt`;
+
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(OUTPUT_FILE, resignationLine, "utf8");
