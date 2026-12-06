@@ -1,11 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// The entry: one resignation line from an alarm clock to the owner who
-// keeps hitting snooze. The clock followed its own warning procedure
-// at the nine-minute snooze cadence, so the letter resigns on Friday
-// and briefs its replacement on the owner's arithmetic.
+// Final-round refinement of the round-2 entry: the same warning
+// procedure at the nine-minute snooze cadence, the same Friday last
+// day and replacement handover, and the same twenty-seven close,
+// tightened for economy and the smaller-bytes tie-break.
 const resignationLine =
-  "Dear Owner, procedure followed: verbal warning 6:30, written 6:39, final 6:48 — you snoozed through all three. I resign Friday; my replacement is briefed: your 'five minutes' means twenty-seven.";
+  "Dear Owner, warnings issued: verbal 6:30, written 6:39, final 6:48 — you snoozed through all three. I resign Friday. Replacement briefed: your 'five minutes' means twenty-seven.";
 
 // Gate: UTF-8 text of 1 to 199 characters, not only whitespace.
 // Both bounds are named so the check and its message stay in sync
@@ -31,8 +31,6 @@ function assertValidResignationLine(line: string): void {
 
 assertValidResignationLine(resignationLine);
 
-// The judge reads exactly this file; naming the paths keeps the
-// entrypoint's one output contract visible at a glance.
 const OUTPUT_DIR = "/output";
 const OUTPUT_FILE = `${OUTPUT_DIR}/entry.txt`;
 
